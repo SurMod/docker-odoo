@@ -1,0 +1,10 @@
+odoo-addon-l10n_es_partner==19.0.*
+odoo-addon-l10n_es_aeat_mod111==19.0.*
+odoo-addon-l10n_es_aeat_mod115==19.0.*
+odoo-addon-l10n_es_aeat_mod130==19.0.*
+odoo-addon-l10n_es_aeat_mod303==19.0.*
+odoo-addon-l10n_es_aeat_mod347==19.0.*
+odoo-addon-l10n_es_aeat_mod390==19.0.*
+odoo-addon-l10n_es_vat_book==19.0.*
+odoo-addon-account_financial_report==19.0.*
+odoo-addon-account_usability==19.0.*

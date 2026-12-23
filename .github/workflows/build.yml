@@ -4,7 +4,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['Dockerfile']
+    paths: ['Dockerfile', 'requirements.txt']
+  pull_request:
+    paths: ['Dockerfile', 'requirements.txt', '.github/workflows/build.yml']
   schedule:
     - cron: "0 6 * * 1"
 
@@ -25,6 +27,7 @@ jobs:
       - uses: docker/setup-buildx-action@v3
 
       - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
         uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
@@ -39,6 +42,16 @@ jobs:
           no-cache: true
           tags: ${{ env.IMAGE }}:inspect
 
+      - name: Los módulos se instalan de verdad
+        run: |
+          docker network create t
+          docker run -d --name db --network t -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=t -e POSTGRES_DB=postgres postgres:17
+          sleep 8
+          docker run --rm --network t -e HOST=db -e USER=odoo -e PASSWORD=t ${{ env.IMAGE }}:inspect odoo -d prueba --without-demo=all --stop-after-init \
+            -i account,l10n_es,l10n_es_edi_verifactu,l10n_es_partner,l10n_es_aeat_mod111,l10n_es_aeat_mod115,l10n_es_aeat_mod130,l10n_es_aeat_mod303,l10n_es_aeat_mod347,l10n_es_aeat_mod390,l10n_es_vat_book,account_financial_report,account_usability 2>&1 | tee log
+          ! grep -E " (ERROR|CRITICAL) " log
+          docker exec db psql -U odoo prueba -Atc "select name,latest_version from ir_module_module where state='installed' and (name like 'l10n_es%' or name like 'account_%') order by 1"
+
       - name: Extract version info
         id: meta
         run: |
@@ -51,10 +64,13 @@ jobs:
           echo "Built: Odoo ${APP_VERSION} / Python ${PYTHON_VERSION}"
 
       - name: Tag and push
+        if: github.event_name != 'pull_request'
         run: |
           docker tag ${{ env.IMAGE }}:inspect ${{ env.IMAGE }}:latest
           docker tag ${{ env.IMAGE }}:inspect ${{ env.IMAGE }}:${{ steps.meta.outputs.app }}
           docker tag ${{ env.IMAGE }}:inspect ${{ env.IMAGE }}:${{ steps.meta.outputs.app }}-python${{ steps.meta.outputs.python }}
+          docker tag ${{ env.IMAGE }}:inspect ${{ env.IMAGE }}:19.0
           docker push ${{ env.IMAGE }}:latest
+          docker push ${{ env.IMAGE }}:19.0
           docker push ${{ env.IMAGE }}:${{ steps.meta.outputs.app }}
           docker push ${{ env.IMAGE }}:${{ steps.meta.outputs.app }}-python${{ steps.meta.outputs.python }}
