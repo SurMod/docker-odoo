@@ -52,6 +52,14 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "*/docker-nextcloud"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "php"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "wordpress"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "pip"
     directory: "/"
@@ -68,6 +76,8 @@ updates:
       # Los cambios de versión grande se hacen a mano. Los avisos de seguridad llegan igual.
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # Los módulos de Odoo van con la versión de Odoo: se cambian todos juntos en el salto.
+      - dependency-name: "odoo-addon-*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
