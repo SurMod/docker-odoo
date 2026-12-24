@@ -9,7 +9,7 @@ odoo-addon-l10n_es_aeat_mod390==19.0.*
 odoo-addon-l10n_es_vat_book==19.0.*
 odoo-addon-account_financial_report==19.0.*
 odoo-addon-account_usability==19.0.*
-odoo-addon-helpdesk_mgmt==19.0.*
+odoo-addon-helpdesk_mgmt==20.0.*
 odoo-addon-helpdesk_ticket_partner_response==19.0.*
 odoo-addon-helpdesk_mgmt_sale==19.0.*
 odoo-addon-helpdesk_product==19.0.*
