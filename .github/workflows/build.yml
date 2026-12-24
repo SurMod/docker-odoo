@@ -48,7 +48,7 @@ jobs:
           docker run -d --name db --network t -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=t -e POSTGRES_DB=postgres postgres:17
           sleep 8
           docker run --rm --network t -e HOST=db -e USER=odoo -e PASSWORD=t ${{ env.IMAGE }}:inspect odoo -d prueba --without-demo=all --stop-after-init \
-            -i account,l10n_es,l10n_es_edi_verifactu,l10n_es_partner,l10n_es_aeat_mod111,l10n_es_aeat_mod115,l10n_es_aeat_mod130,l10n_es_aeat_mod303,l10n_es_aeat_mod347,l10n_es_aeat_mod390,l10n_es_vat_book,account_financial_report,account_usability 2>&1 | tee log
+            -i account,l10n_es,l10n_es_edi_verifactu,l10n_es_partner,l10n_es_aeat_mod111,l10n_es_aeat_mod115,l10n_es_aeat_mod130,l10n_es_aeat_mod303,l10n_es_aeat_mod347,l10n_es_aeat_mod390,l10n_es_vat_book,account_financial_report,account_usability,helpdesk_mgmt,helpdesk_ticket_partner_response,helpdesk_mgmt_sale,helpdesk_product 2>&1 | tee log
           # Con "! grep" el paso no se paraba: hay que salir a mano
           if grep -E " (ERROR|CRITICAL) " log; then exit 1; fi
           docker exec db psql -U odoo prueba -Atc "select state from ir_module_module where name='l10n_es_edi_verifactu'" | grep -qx installed
